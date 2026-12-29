@@ -51,6 +51,14 @@ const d='M36 88C60 88 84 48 108 48S156 88 180 88S228 48 252 48S300 88 324 88';
 $('#route').innerHTML=`<svg viewBox="0 0 360 124" style="max-width:900px;margin:auto" role="img" aria-label="Маршрут: ${C.join(', ')}"><path d="${d}" stroke="#EBD9CD" stroke-width="5" fill="none" stroke-linecap="round"/><path class="ln" pathLength="1" d="${d}" stroke="#F0A78F" stroke-width="5" fill="none" stroke-linecap="round"/>${C.map((c,i)=>`<circle cx="${X[i]}" cy="${Y[i]}" r="7" fill="#383838"/><text x="${X[i]}" y="${Y[i]+(i%2?-17:26)}">${c}</text>`).join('')}<g id="plane"><path d="M16 0C16-3 10-4 5-4L-3-14H-7L-3-4H-9L-13-8H-15L-13 0L-15 8H-13L-9 4H-3L-7 14H-3L5 4C10 4 16 3 16 0Z" fill="#B9583A" stroke="#FFF5EE" stroke-width="1.5"/><animateMotion id="fly" dur="4s" begin="indefinite" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" path="${d}"/></g></svg>`;
 if(calm)$('#plane').setAttribute('transform','translate(324 88)')}
 
+/* ---------- города ---------- */
+{const tabs=$('#ctabs'),box=$('#city');tabs.innerHTML=CITIES.map(c=>`<button>${c[0]}</button>`).join('');
+const go=i=>{const [n,ph,q,w]=CITIES[i];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+box.innerHTML=`<div class="cph">${ph.map(([f,t],k)=>`<figure style="--a:${[-1.5,1.5,-1][k]}deg;--k:${k}"><img src="img/${f}.jpg" alt="${n}: ${t}"${f=='batumi-1'?' class="w"':''}><figcaption>${t}</figcaption></figure>`).join('')}</div><p class="cq"><b>«${q}»</b><small>${w}</small></p>`};
+[...tabs.children].forEach((b,i)=>b.onclick=()=>go(i));
+document.querySelectorAll('#route text').forEach((t,i)=>{t.style.cursor='pointer';t.onclick=()=>go(i)});
+go(0);addEventListener('load',()=>CITIES.forEach(c=>c[1].forEach(p=>{new Image().src=`img/${p[0]}.jpg`})))}
+
 /* ---------- скучаю ---------- */
 {const W=720,H=260,x=i=>34+i*(W-68)/11,y=v=>205-v/32*160;let d=`M${x(0)} ${y(MISS[0])}`;for(let i=1;i<12;i++){const c=(x(i)+x(i-1))/2;d+=`C${c} ${y(MISS[i-1])} ${c} ${y(MISS[i])} ${x(i)} ${y(MISS[i])}`}
 const nar=innerWidth<600,fs=nar?25:17;
