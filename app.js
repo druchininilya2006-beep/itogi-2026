@@ -54,7 +54,7 @@ if(calm)$('#plane').setAttribute('transform','translate(324 88)')}
 /* ---------- города ---------- */
 {const tabs=$('#ctabs'),box=$('#city');tabs.innerHTML=CITIES.map(c=>`<button>${c[0]}</button>`).join('');
 const go=i=>{const [n,ph,q,w]=CITIES[i];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
-box.innerHTML=`<div class="cph">${ph.map(([f,t],k)=>`<figure style="--a:${[-1.5,1.5,-1][k]}deg;--k:${k}"><img src="img/${f}.jpg" alt="${n}: ${t}"${f=='batumi-1'?' class="w"':''}><figcaption>${t}</figcaption></figure>`).join('')}</div><p class="cq"><b>«${q}»</b><small>${w}</small></p>`};
+box.innerHTML=`<div class="cph">${ph.map(([f,t],k)=>`<figure style="--a:${[-1.5,1.5,-1][k]}deg;--k:${k}"><img src="img/${f}.jpg" alt="${n}: ${t}"${['batumi-1','noch'].includes(f)?' class="w"':''}><figcaption>${t}</figcaption></figure>`).join('')}</div><p class="cq"><b>«${q}»</b><small>${w}</small></p>`};
 [...tabs.children].forEach((b,i)=>b.onclick=()=>go(i));
 document.querySelectorAll('#route text').forEach((t,i)=>{t.style.cursor='pointer';t.onclick=()=>go(i)});
 go(0);addEventListener('load',()=>CITIES.forEach(c=>c[1].forEach(p=>{new Image().src=`img/${p[0]}.jpg`})))}
