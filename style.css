@@ -149,3 +149,4 @@ footer{padding:120px 20px 70px}#cd{display:flex;justify-content:center;gap:clamp
 .cph figcaption{width:0;min-width:100%;text-align:center;font-weight:900;font-size:18px;padding:9px}
 .cq{text-align:center;max-width:none}.cq b{display:block;font-size:clamp(20px,3vw,28px);font-weight:900;color:var(--o2)}.cq small{font-size:16px}
 @media(prefers-reduced-motion:reduce){.cph figure{animation:none}}
+#photos img[src*=lenta-6]{object-position:85% 50%}
