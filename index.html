@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Итоги года 2026</title>
-<meta name="claude:search" content="Анимированные итоги года пары по их переписке, вроде Spotify Wrapped. Листаешь вниз: растут графики, считаются цифры, рисуется карта всех дней. Можно перевернуть карточки, пройти тест «Кто это сказал?» и покрутить барабан прозвищ. Тёмно-серый и кремовый фон, рисованные котики, удобно с телефона.">
+<meta name="claude:search" content="Новогодние анимированные итоги года пары по их переписке, вроде Spotify Wrapped. Листаешь вниз: растут графики, считаются цифры, рисуется карта всех дней. Можно перевернуть карточки, пройти тест «Кто это сказал?» и покрутить барабан прозвищ. Под ёлкой лежат подарки с цитатами. Рисованные котики в новогодних колпаках, удобно с телефона.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#383838">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900;1000&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"><i></i></div>
 
 <header class="dark hero">
-  <div id="snow" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div><div class="gar" aria-hidden="true"></div>
   <h1 aria-label="Итоги года 2026"><span data-l="Итоги"></span> <span data-l="года"></span> <span data-l="2026"></span></h1>
   <p class="lead">В главных ролях: <b>Илья и Ксюша</b></p>
   <div class="herocat" data-cat="ok body"></div>
@@ -28,7 +28,7 @@
   <div class="nums">
     <div class="r"><b data-n="63213">63 213</b><p>сообщений с 1 января по 29 декабря</p></div>
     <div class="r"><b data-n="46" data-s=" часов">46 часов</b><p>голосовых и кружочков. Почти двое суток без перерыва</p></div>
-    <div class="r"><b data-n="150" data-s=" дней">150 дней</b><p>подряд без единого молчаливого дня: со 2 августа и до сих пор</p></div>
+    <div class="r"><b data-n="150" data-s=" дней">150 дней</b><p>подряд вы на связи каждый день: со 2 августа и до сих пор</p></div>
   </div>
   <div class="split">
     <div><h3 id="vs" class="r vs"><span>Илья пишет</span> <span>Ксюша вещает</span></h3><div id="duel" class="r"></div></div>
@@ -36,12 +36,12 @@
   </div>
 </div></section>
 
-<section class="dark" id="drama"><div class="in">
+<section class="dark" id="drama"><div class="snow" aria-hidden="true"></div><div class="in">
   <h2 class="r">Драма, которой не было</h2>
   <p class="lead r">Сообщений в Telegram по месяцам. Найди место, где статистика решила, что вы расстались.</p>
   <div id="months" class="r chart"></div>
   <div class="two">
-    <div class="r card"><h3>Апрель–июнь: 451 сообщение на двоих</h3><p>Расставания не было. Просто сломался Telegram.</p><blockquote>«Опять тг работает. Без впн»</blockquote><small>Ксюша, 31 марта</small></div>
+    <div class="r card"><h3>Апрель–июнь: 451 сообщение на двоих</h3><p>Никто не расставался. Telegram сломался, и вы переехали в ВК.</p><blockquote>«Опять тг работает. Без впн»</blockquote><small>Ксюша, 31 марта</small></div>
     <div class="r card"><h3>Рекорд: 24 августа, 789 сообщений</h3><p>В три часа ночи обсуждали, как завести собаку с аллергией Ильи. Нашли брюссельского гриффона. «Страшненький 😹»</p></div>
   </div>
 </div></section>
@@ -51,6 +51,8 @@
   <p class="lead r">Чем темнее клетка, тем больше болтали. Проведи пальцем или нажми.</p>
   <div id="heat" class="r"></div>
   <p id="heatout" aria-live="polite">24 августа: 789 сообщений</p>
+  <p class="key"><span><i style="background:#BFD9E6"></i>болтали в ВК, в Telegram пусто</span> <span><i style="background:#F2CB7A"></i>вместе в поездке, писать незачем</span></p>
+  <p>Карта считает только Telegram, поэтому весенние разговоры из ВК сюда не попали.</p>
 </div></section>
 
 <section class="dark" id="night"><div class="in two mid">
@@ -65,14 +67,14 @@
   <div id="wlist"></div>
 </div></section>
 
-<section class="dark" id="goodnight"><div class="in center">
+<section class="dark" id="goodnight"><div class="snow" aria-hidden="true"></div><div class="gar" aria-hidden="true"></div><div class="in center">
   <h2 class="r">Спокойной ночи,</h2>
   <div class="slot r"><span id="nick" aria-live="polite">пупсик</span></div>
   <button id="spin" class="r">Крутить прозвища</button>
-  <div class="two">
-    <p class="r"><b class="hl">Больше 50 вариантов</b> придумала Ксюша для Ильи, от «пупсика» до «кивсяка».</p>
-    <p class="r"><b class="hl">«Королева», 146 раз</b> за год. У Ильи всё стабильно: это признак мастерства.</p>
-  </div>
+  <p class="r" style="margin-top:28px"><b class="hl">Больше 50 вариантов</b> придумала Ксюша для Ильи, от «пупсика» до «кивсяка».</p>
+  <h3 class="r mt">А так Илья зовёт Ксюшу</h3>
+  <div id="hers" class="r"></div>
+  <p class="r">Сама Ксюша на вопрос о любимом прозвище ответила: <b>«Кошечка, любимая»</b>.</p>
   <div class="cat zz" data-cat="zzz body"></div>
 </div></section>
 
@@ -91,7 +93,7 @@
   </div>
 </div></section>
 
-<section class="dark" id="powers"><div class="in">
+<section class="dark" id="powers"><div class="snow" aria-hidden="true"></div><div class="in">
   <h2 class="r">Суперсила, но есть нюанс</h2>
   <p class="lead r">Ваша игра 8 ноября, час ночи. Нажми на карточку, чтобы узнать нюанс.</p>
   <div id="flip"></div>
@@ -102,9 +104,9 @@
   <ol id="tl"></ol>
 </div></section>
 
-<section class="dark" id="chat"><div class="in two mid">
-  <div><h2 class="r">Диалог года</h2><p class="lead r">24 августа, 03:17. Обсуждение карьерных планов.</p><div class="cat r" data-cat="joy"></div></div>
-  <div><div id="msgs"></div><button id="again">Показать ещё раз</button></div>
+<section class="dark" id="chat"><div class="snow" aria-hidden="true"></div><div class="gar" aria-hidden="true"></div><div class="in two mid">
+  <div><h2 class="r">Диалоги года</h2><p class="lead r">Девять номинантов. Листай и выбирай победителя.</p><div class="cat r" data-cat="joy"></div></div>
+  <div><div class="chead"><button id="cprev" aria-label="Предыдущий диалог">←</button><p aria-live="polite"><b id="ctitle"></b><span id="cdate"></span></p><button id="cnext" aria-label="Следующий диалог">→</button></div><div id="msgs"></div><div id="cdots"></div></div>
 </div></section>
 
 <section class="light" id="awards"><div class="in">
@@ -114,14 +116,14 @@
   <div id="food" class="r"></div>
 </div></section>
 
-<section class="dark" id="quiz"><div class="in center">
+<section class="dark" id="quiz"><div class="snow" aria-hidden="true"></div><div class="gar" aria-hidden="true"></div><div class="in center">
   <h2 class="r">Кто это сказал?</h2>
   <p class="lead r">Восемь цитат. Проверим, как хорошо вы друг друга знаете.</p>
   <div id="qz" class="r card" aria-live="polite"></div>
 </div></section>
 
 <section class="rainy" id="sad"><div id="rain" aria-hidden="true"></div><div class="in">
-  <h2 class="r">Минутка грусти</h2>
+  <h2 class="r">Когда скучали</h2>
   <p class="lead r">Сколько раз вы писали «скучаю» и «соскучился», по месяцам</p>
   <div id="miss" class="r"></div>
   <div class="three">
@@ -130,7 +132,7 @@
     <div class="r card"><h3>39 градусов</h3><p>Илья слёг 26 ноября, пока Ксюши не было рядом. Она лечила по переписке: «Выздоравливай давай».</p></div>
   </div>
   <div class="two mid mt"><div class="cat r" data-cat="sad"></div>
-  <div class="r"><h3 class="hl">И две тихие недели в декабре</h3><p>Поссорились, помолчали, поговорили.</p><blockquote>«Без тебя эти две недели были как будто пустыми»</blockquote><p>К Новому году снова рядом. Это и есть главный итог.</p></div></div>
+  <div class="r"><h3 class="hl">Зато скучали взаимно</h3><blockquote>«Я по тебе очень скучаю»</blockquote><p>Ксюша, 18 ноября, первый же вечер в Кемерово.</p><p>А к Новому году вы снова рядом. Это и есть главный итог.</p></div></div>
 </div></section>
 
 <section class="light" id="rules"><div class="in">
@@ -139,18 +141,25 @@
   <div id="rl"></div>
   <p id="rs" aria-live="polite">Отметь все пункты, чтобы подписать договор</p>
 </div></section>
+
+<section class="pine" id="gifts"><div class="snow" aria-hidden="true"></div><div class="in center">
+  <h2 class="r">Подарки под ёлкой</h2>
+  <p class="lead r">Внутри настоящие слова из вашей переписки. Открывай!</p>
+  <div id="tree" class="r"></div>
+  <div id="gl"></div>
+</div></section>
 </main>
 
-<footer class="dark"><div class="in center">
+<footer class="dark"><div class="snow" aria-hidden="true"></div><div class="gar" aria-hidden="true"></div><div class="in center">
   <p class="lead" id="cdt">До 2027 года осталось</p>
   <div id="cd"></div>
   <div class="cats"><div class="cat" data-cat="joy"></div><div class="cat" data-cat="ok"></div></div>
-  <h2>С Новым годом!</h2>
+  <h2>С Новым 2027 годом!</h2>
   <blockquote>«Меня переполняет радость, что в Новый год мы войдём с тобой вместе»</blockquote><small>Илья, 29 декабря</small>
   <button id="boom">Запустить салют</button>
 </div></footer>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

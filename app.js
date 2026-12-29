@@ -11,7 +11,7 @@ const cat=(mood,body)=>{const D='#383838',id='cc'+cid++,h=body?200:182;
  const eye=x=>`<circle cx="${x}" cy="112" r="11" fill="${D}"/><circle cx="${x+4}" cy="108" r="3.5" fill="#fff"/>`;
  const eyes={joy:line('M63 114q12-16 24 0M133 114q12-16 24 0'),zzz:line('M63 108q12 12 24 0M133 108q12 12 24 0')}[mood]||`<g class="look"><g class="blink">${eye(75)}${eye(145)}</g></g>`+(mood=='sad'?`<path d="M62 94q12-8 24-4M158 94q-12-8-24-4" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round"/><path class="tear" d="M150 131q-9 14 0 18q9-4 0-18" fill="#9CCBEA"/>`:'');
  const head='M22 60C18 30 24 8 34 6C46 4 66 24 74 34Q110 24 146 34C154 24 174 4 186 6C196 8 202 30 198 60Q214 84 212 120C210 '+(body?'150 214 180 214 200L6 200C6 180 10 150 8 120':'160 170 174 110 174C50 174 10 160 8 120')+'Q6 84 22 60Z';
- return `<svg viewBox="0 0 220 ${h}" aria-hidden="true"><clipPath id="${id}"><path d="${head}"/></clipPath><path d="${head}" fill="#FFF5EE" stroke="${D}" stroke-width="3"/><path clip-path="url(#${id})" d="M136 0Q140 66 214 88L230 0Z" fill="#F0A78F"/><path class="ear" d="M36 48Q34 24 40 22Q50 26 62 40Q46 42 36 48Z" fill="#FFD0BC"/><path class="ear" d="M184 48Q186 24 180 22Q170 26 158 40Q174 42 184 48Z" fill="#FFD0BC"/><path d="M98 46l-5 16M111 44l-3 18M124 46l-2 16" stroke="${D}" stroke-width="4.5" stroke-linecap="round"/>${eyes}<ellipse cx="54" cy="133" rx="13" ry="8" fill="#FF9A9A"/><ellipse cx="166" cy="133" rx="13" ry="8" fill="#FF9A9A"/><path d="${mood=='sad'?'M100 134q10-12 20 0':'M98 126q6 9 12 0q6 9 12 0'}" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 122l18 3M22 138l16-3M200 122l-18 3M198 138l-16-3" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/></svg>`};
+ return `<svg viewBox="0 -36 220 ${h+36}" aria-hidden="true"><clipPath id="${id}"><path d="${head}"/></clipPath><path d="${head}" fill="#FFF5EE" stroke="${D}" stroke-width="3"/><path clip-path="url(#${id})" d="M136 0Q140 66 214 88L230 0Z" fill="#F0A78F"/><path class="ear" d="M36 48Q34 24 40 22Q50 26 62 40Q46 42 36 48Z" fill="#FFD0BC"/><path class="ear" d="M184 48Q186 24 180 22Q170 26 158 40Q174 42 184 48Z" fill="#FFD0BC"/><path d="M98 46l-5 16M111 44l-3 18M124 46l-2 16" stroke="${D}" stroke-width="4.5" stroke-linecap="round"/>${eyes}<ellipse cx="54" cy="133" rx="13" ry="8" fill="#FF9A9A"/><ellipse cx="166" cy="133" rx="13" ry="8" fill="#FF9A9A"/><path d="${mood=='sad'?'M100 134q10-12 20 0':'M98 126q6 9 12 0q6 9 12 0'}" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 122l18 3M22 138l16-3M200 122l-18 3M198 138l-16-3" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/><g class="hat" stroke="${D}" stroke-width="3" stroke-linejoin="round"><path d="M72 32C78 0 104-26 150-18C142-10 140-4 142 4C146 14 148 22 148 32Z" fill="#D65A50"/><rect x="62" y="22" width="96" height="19" rx="9.5" fill="#fff"/><circle cx="153" cy="-17" r="11" fill="#fff"/></g></svg>`};
 $$('[data-cat]').forEach(e=>{const [m,b]=e.dataset.cat.split(' ');e.innerHTML=cat(m,b)});
 const looks=$$('.look');
 if(!calm)addEventListener('pointermove',e=>looks.forEach(l=>{const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1;l.style.transform=`translate(${x/d*5}px,${y/d*5}px)`}),{passive:true});
@@ -19,7 +19,7 @@ if(!calm)addEventListener('pointermove',e=>looks.forEach(l=>{const r=l.getBoundi
 /* ---------- обложка ---------- */
 let li=0;$$('[data-l]').forEach(e=>e.innerHTML=[...e.dataset.l].map(c=>`<i style="animation-delay:${li++*55}ms">${c}</i>`).join(''));
 const rnd=(a,b)=>a+Math.random()*(b-a);
-$('#snow').innerHTML=Array.from({length:26},()=>`<i style="--x:${rnd(2,98)}%;--s:${rnd(4,11)}px;--t:${rnd(9,20)}s;--dl:-${rnd(0,20)}s;--dx:${rnd(-70,70)}px"></i>`).join('');
+$$('.snow').forEach((e,n)=>e.innerHTML=Array.from({length:n?14:26},()=>`<i style="--x:${rnd(2,98)}%;--s:${rnd(4,11)}px;--t:${rnd(9,20)}s;--dl:-${rnd(0,20)}s;--dx:${rnd(-70,70)}px"></i>`).join(''));
 $('#rain').innerHTML=Array.from({length:34},()=>`<i style="--x:${rnd(0,100)}%;--t:${rnd(1.6,3)}s;--dl:-${rnd(0,3)}s"></i>`).join('');
 
 /* ---------- блоки из данных ---------- */
@@ -35,9 +35,9 @@ $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 
 /* ---------- карта дней ---------- */
 const ML=[31,28,31,30,31,30,31,31,30,31,30,31],MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const tone=v=>v==null?'transparent':v==0?'#EBDDD3':v<100?'#FAD5C6':v<250?'#F0A78F':v<450?'#D0745A':v<600?'#93432F':'#383838';
-let di=0;$('#heat').innerHTML=ML.map((n,m)=>`<div class="hm">${MON[m]}${Array.from({length:n},(_,d)=>{const v=DAYS[di];return `<i data-d="${d+1} ${MG[m]}" data-v="${v??''}" style="--q:${tone(v)};--k:${di++}"></i>`}).join('')}</div>`).join('');
-let sel;const pick=e=>{const c=document.elementFromPoint(e.clientX,e.clientY);if(!c?.dataset?.d||c.dataset.v==='')return;sel?.classList.remove('sel');(sel=c).classList.add('sel');const v=+c.dataset.v;$('#heatout').textContent=`${c.dataset.d}: ${v?fmt(v)+' '+plural(v,'сообщение','сообщения','сообщений'):'тишина'}`};
+const tone=(v,i)=>v==null?'transparent':v==0?(i>192&&i<213?'#F2CB7A':'#BFD9E6'):v<100?'#FAD5C6':v<250?'#F0A78F':v<450?'#D0745A':v<600?'#93432F':'#383838';
+let di=0;$('#heat').innerHTML=ML.map((n,m)=>`<div class="hm">${MON[m]}${Array.from({length:n},(_,d)=>{const v=DAYS[di];return `<i data-d="${d+1} ${MG[m]}" data-i="${di}" data-v="${v??''}" style="--q:${tone(v,di)};--k:${di++}"></i>`}).join('')}</div>`).join('');
+let sel;const pick=e=>{const c=document.elementFromPoint(e.clientX,e.clientY);if(!c?.dataset?.d||c.dataset.v==='')return;sel?.classList.remove('sel');(sel=c).classList.add('sel');const v=+c.dataset.v;$('#heatout').textContent=`${c.dataset.d}: ${v?fmt(v)+' '+plural(v,'сообщение','сообщения','сообщений'):+c.dataset.i>192&&+c.dataset.i<213?'были вместе в поездке':'болтали в ВК'}`};
 $('#heat').addEventListener('pointermove',pick);$('#heat').addEventListener('pointerdown',pick);
 sel=$('#heat [data-v="789"]');sel.classList.add('sel');
 
@@ -65,10 +65,28 @@ let spinning=0,prev='пупсик';
 const spin=()=>{if(spinning)return;spinning=1;const n=$('#nick');let k=0,last=prev;const step=()=>{let w;do w=NAMES[Math.random()*NAMES.length|0];while(w==last);last=w;n.textContent=w;n.className='';void n.offsetWidth;if(++k<(calm?1:20)){n.className='tick';setTimeout(step,45+k*k*.75)}else{n.className='win';prev=w;spinning=0}};step()};
 $('#spin').onclick=spin;
 
-/* ---------- диалог ---------- */
-let run=0;
-const talk=async()=>{const me=++run,b=$('#msgs'),w=t=>new Promise(r=>setTimeout(r,calm?0:t));b.innerHTML='';for(const [s,t] of CHAT){const m=document.createElement('div');m.className='ms '+s+' dots';m.innerHTML='<i></i><i></i><i></i>';b.append(m);await w(500+t.length*16);if(me!=run)return;m.className='ms '+s;m.textContent=t;await w(650);if(me!=run)return}};
-$('#msgs').innerHTML=CHAT.map(([s,t])=>`<div class="ms ${s}">${t}</div>`).join('');$('#again').onclick=talk;
+/* ---------- диалоги ---------- */
+let run=0,ci=0;
+const talk=async()=>{const me=++run,b=$('#msgs'),w=t=>new Promise(r=>setTimeout(r,calm?0:t));b.innerHTML='';for(const [s,t] of CHATS[ci][2]){const m=document.createElement('div');m.className='ms '+s+' dots';m.innerHTML='<i></i><i></i><i></i>';b.append(m);await w(380+t.length*11);if(me!=run)return;m.className='ms '+s;m.textContent=t;await w(420);if(me!=run)return}};
+const head=()=>{$('#ctitle').textContent=CHATS[ci][0];$('#cdate').textContent=CHATS[ci][1];$$('#cdots button').forEach((d,i)=>d.setAttribute('aria-current',i==ci))};
+$('#cdots').innerHTML=CHATS.map((c,i)=>`<button aria-label="${c[0]}" data-c="${i}"></button>`).join('');
+const pickChat=i=>{ci=(i+CHATS.length)%CHATS.length;head();talk()};
+$('#cprev').onclick=()=>pickChat(ci-1);$('#cnext').onclick=()=>pickChat(ci+1);
+$('#cdots').onclick=e=>{const d=e.target.closest('button');if(d)pickChat(+d.dataset.c)};
+let sx=null;$('#msgs').addEventListener('pointerdown',e=>sx=[e.clientX,e.clientY]);
+$('#msgs').addEventListener('pointerup',e=>{if(!sx)return;const dx=e.clientX-sx[0],dy=e.clientY-sx[1];sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))pickChat(ci+(dx<0?1:-1))});
+$('#msgs').innerHTML=CHATS[0][2].map(([s,t])=>`<div class="ms ${s}">${t}</div>`).join('');head();
+
+/* ---------- прозвища Ксюши ---------- */
+$('#hers').innerHTML=HERS.map(([w,n],k)=>`<span style="--k:${k};--z:${(17+Math.sqrt(n)*1.75).toFixed(1)}px">${w}<b>${n}</b></span>`).join('');
+
+/* ---------- ёлка и подарки ---------- */
+{const C=['#F2CB7A','#FF9A9A','#FFF5EE','#D65A50','#9CCBEA'],B=[[150,92],[122,122],[172,128],[104,170],[148,160],[194,176],[84,226],[128,214],[170,222],[216,230],[66,284],[112,274],[156,284],[200,272],[236,286]];
+$('#tree').innerHTML=`<svg viewBox="0 0 300 350" aria-hidden="true"><rect x="134" y="300" width="32" height="42" rx="6" fill="#8A5A44"/>${[[196,308,122],[128,238,96],[60,168,68]].map(([t,b,w],i)=>`<path d="M150 ${t-14}Q${150+w*.45} ${b-34} ${150+w} ${b}Q${150+w*.5} ${b+16} 150 ${b+4}Q${150-w*.5} ${b+16} ${150-w} ${b}Q${150-w*.45} ${b-34} 150 ${t-14}Z" fill="${['#4F8062','#5B9070','#69A07F'][i]}"/>`).join('')}${B.map(([x,y],i)=>`<circle class="bulb" style="--k:${i}" cx="${x}" cy="${y}" r="7.5" fill="${C[i%5]}"/>`).join('')}<path class="star" d="M150 10l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z" fill="#F2CB7A"/></svg>`;
+const R=['#D65A50','#F0A78F','#F2CB7A'];let op=0;
+$('#gl').innerHTML=GIFTS.map((_,i)=>`<button class="r" aria-label="Открыть подарок ${i+1}"><svg viewBox="0 0 120 112" aria-hidden="true"><rect x="16" y="50" width="88" height="56" rx="8" fill="${R[i%3]}"/><rect x="53" y="50" width="14" height="56" fill="#FFF5EE"/><g class="lid"><rect x="8" y="32" width="104" height="24" rx="8" fill="${R[i%3]}" stroke="#2F4A3D" stroke-width="3"/><rect x="53" y="33" width="14" height="22" fill="#FFF5EE"/><path d="M60 32C40 2 20 14 34 28Q44 34 60 32C80 2 100 14 86 28Q76 34 60 32Z" fill="none" stroke="#FFF5EE" stroke-width="7" stroke-linejoin="round"/></g></svg></button>`).join('');
+$('#gl').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('open'))return;const i=[...$('#gl').children].indexOf(b),[w,t,d]=GIFTS[i];b.classList.add('open');b.removeAttribute('aria-label');
+ setTimeout(()=>{b.innerHTML=`<span class="gq"><small>${w}</small><strong>${t}</strong><small>${d}</small></span>`},calm?0:480);if(++op==GIFTS.length)setTimeout(()=>salute(),700)}}
 
 /* ---------- тест ---------- */
 let qi=0,ok=0;const q=$('#qz');
@@ -93,7 +111,7 @@ $('#boom').onclick=salute;
 
 /* ---------- появление при прокрутке ---------- */
 const count=e=>{if(calm||e.dataset.done)return;e.dataset.done=1;const n=+e.dataset.n,s=e.dataset.s||'',t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1500);e.textContent=fmt(Math.round(n*(1-(1-k)**3)))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-$$('.nums,.two,.three,#flip,#wlist,#rl').forEach(p=>[...p.children].forEach((c,i)=>c.classList.contains('r')&&c.style.setProperty('--dl',i%4*.1+'s')));
+$$('.nums,.two,.three,#flip,#wlist,#rl,#gl').forEach(p=>[...p.children].forEach((c,i)=>c.classList.contains('r')&&c.style.setProperty('--dl',i%4*.1+'s')));
 const show=e=>{e.classList.add('on');(e.matches('[data-n]')?[e]:e.querySelectorAll('[data-n]')).forEach(count);if(e.id=='route'&&!calm)$('#fly').beginElement?.()};
 const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);show(x.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 $$('.r').forEach(e=>io.observe(e));
